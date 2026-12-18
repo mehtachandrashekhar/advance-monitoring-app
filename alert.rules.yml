@@ -1,11 +1,20 @@
 groups:
-   - name: example
-     rules:
-       - alert: HighRequestLatency
-         expr: http_request_duration_seconds_mean{job="node-app"} > 0.5 # Check if average request duration is over 0.5 seconds
-         for: 2m # Trigger alert only if the condition is true for 2 minutes
-         labels:
-           severity: "page" # Add a label to the alert
-         annotations:
-           summary: "High request latency" # Alert summary
-           description: "The request latency is above 0.5s for more than 2 minutes." # Detailed description
+  - name: application
+    rules:
+      - alert: HighRequestLatency
+        expr: histogram_quantile(0.95, sum by (le, job) (rate(http_request_duration_seconds_bucket{job="node-app"}[5m]))) > 0.5
+        for: 2m
+        labels:
+          severity: page
+        annotations:
+          summary: High HTTP request latency
+          description: The 95th percentile HTTP request duration has exceeded 0.5 seconds for 2 minutes.
+
+      - alert: ApplicationDown
+        expr: up{job="node-app"} == 0
+        for: 1m
+        labels:
+          severity: page
+        annotations:
+          summary: Application scrape failed
+          description: Prometheus cannot scrape the application metrics endpoint.

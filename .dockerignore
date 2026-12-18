@@ -1,0 +1,11 @@
+.git
+.github
+node_modules
+npm-debug.log*
+.env
+.env.*
+secrets
+docker-compose.yml
+prometheus.yml
+alert.rules.yml
+alertmanager.yml

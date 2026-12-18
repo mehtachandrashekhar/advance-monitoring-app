@@ -1,5 +1,5 @@
 {
-  "name": "advance-monitornig-app",
+  "name": "advanced-monitoring-app",
   "version": "1.0.0",
   "description": "A node.js application with advance monitoring",
   "main": "index.js",
